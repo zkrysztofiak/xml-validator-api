@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <book id="bk101">
+        <title>Unclosed Tag Example
+        <author>Test Author</author>
+        <year>2020</year>
+        <price>19.99</price>
+        <isbn>978-1234567890</isbn>
+    </book>
+</catalog>

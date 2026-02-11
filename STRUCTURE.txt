@@ -1,0 +1,21 @@
+xml-validator-api/
+│
+├── 📄 main.py                    # Główna aplikacja FastAPI
+├── 📄 requirements.txt           # Zależności Python
+├── 📄 README.md                  # Pełna dokumentacja
+├── 📄 QUICKSTART.md              # Szybki start (3 kroki)
+├── 📄 test_api.py                # Skrypt testowy
+├── 📄 Dockerfile                 # Obraz Docker
+├── 📄 docker-compose.yml         # Docker Compose
+├── 📄 .gitignore                 # Git ignore
+│
+├── 📁 xsd_schemas/               # ⭐ TWOJE SCHEMATY XSD
+│   ├── example_catalog.xsd       # Przykładowy XSD 1
+│   └── strict_validation.xsd     # Przykładowy XSD 2
+│
+└── 📁 test_data/                 # Przykładowe pliki XML
+    ├── valid_catalog.xml         # ✅ Poprawny XML
+    ├── invalid_catalog.xml       # ❌ XML z błędami
+    └── malformed.xml             # ⚠️  Źle sformatowany
+
+⭐ Żeby dodać własne schematy: umieść pliki .xsd w katalogu xsd_schemas/

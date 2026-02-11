@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <!-- Multiple validation errors for testing -->
+    
+    <book id="bk101">
+        <title>XML Developer's Guide</title>
+        <author>Gambardella, Matthew</author>
+        <year>2500</year>  <!-- Invalid: year > 2100 -->
+        <price>-10.00</price>  <!-- Invalid: negative price -->
+        <isbn>INVALID-ISBN</isbn>  <!-- Invalid: wrong ISBN format -->
+    </book>
+    
+    <book id="bk102">
+        <title></title>  <!-- Invalid: empty title -->
+        <author></author>  <!-- Invalid: empty author -->
+        <year>1500</year>  <!-- Invalid: year < 1800 -->
+        <price>0</price>  <!-- Invalid: price must be > 0 -->
+        <isbn>123-456</isbn>  <!-- Invalid: wrong ISBN pattern -->
+    </book>
+    
+    <book>  <!-- Invalid: missing required 'id' attribute -->
+        <title>Missing ID Book</title>
+        <author>Unknown</author>
+        <year>2020</year>
+        <price>9.99</price>
+        <isbn>978-1234567890</isbn>
+    </book>
+</catalog>

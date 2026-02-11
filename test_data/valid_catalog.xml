@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <book id="bk101">
+        <title>XML Developer's Guide</title>
+        <author>Gambardella, Matthew</author>
+        <year>2000</year>
+        <price>44.95</price>
+        <isbn>978-0596527327</isbn>
+    </book>
+    <book id="bk102">
+        <title>Midnight Rain</title>
+        <author>Ralls, Kim</author>
+        <year>2005</year>
+        <price>5.95</price>
+        <isbn>978-0134685991</isbn>
+    </book>
+</catalog>
