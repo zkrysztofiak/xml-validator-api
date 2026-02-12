@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<iwxxm:METAR xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:collect="http://def.wmo.int/collect/2014" xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd http://def.wmo.int/metce/2013 http://schemas.wmo.int/metce/1.2/metce.xsd http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd http://www.w3.org/1999/xlink http://www.w3.org/1999/xlink.xsd" gml:id="uuid.b86ef5b7-03ab-41eb-9eb8-0d665e374c4d" reportStatus="NORMAL" permissibleUsage="OPERATIONAL" automatedStation="false" translatedBulletinID="SAPL31EPWA120900" translatedBulletinReceptionTime="2026-02-12T09:02:00Z" translationCentreDesignator="EPWA" translationCentreName="WARSZAWA MET COM CENTRE" translationTime="2026-02-12T09:02:00Z">
+    <!--METAR EPWA 120900Z 17003KT 1800 BR OVC002 03/03 Q0984 TEMPO 1400 BR=-->
+    <iwxxm:issueTime>
+        <gml:TimeInstant gml:id="uuid.5915388d-bf50-4943-a79c-181466ce7cdb">
+            <gml:timePosition>2026-02-12T09:00:00Z</gml:timePosition>
+        </gml:TimeInstant>
+    </iwxxm:issueTime>
+    <iwxxm:aerodrome>
+        <aixm:AirportHeliport gml:id="uuid.bcf48444-4518-44e6-bb31-b8ce464c9c23">
+            <aixm:timeSlice>
+                <aixm:AirportHeliportTimeSlice gml:id="uuid.8c5281d3-e523-4b00-83c0-44c66bb2ae90">
+                    <gml:validTime/>
+                    <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+                    <aixm:designator>EPWA</aixm:designator>
+                    <aixm:name>CHOPINA W WARSZAWIE, POLAND</aixm:name>
+                    <aixm:locationIndicatorICAO>EPWA</aixm:locationIndicatorICAO>
+                    <aixm:ARP>
+                        <aixm:ElevatedPoint gml:id="uuid.048a12d4-33e6-4dcf-af92-83c9934b6e08" srsDimension="2" axisLabels="Lat Long" srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+                            <gml:pos>52.1658 20.9672</gml:pos>
+                        </aixm:ElevatedPoint>
+                    </aixm:ARP>
+                </aixm:AirportHeliportTimeSlice>
+            </aixm:timeSlice>
+        </aixm:AirportHeliport>
+    </iwxxm:aerodrome>
+    <iwxxm:observationTime>
+        <gml:TimeInstant gml:id="uuid.0d8b34ce-bc7a-4b2d-a250-a6bc38e90659">
+            <gml:timePosition>2026-02-12T09:00:00Z</gml:timePosition>
+        </gml:TimeInstant>
+    </iwxxm:observationTime>
+    <iwxxm:observation>
+        <iwxxm:MeteorologicalAerodromeObservation gml:id="uuid.22aaf9d2-26e7-4b42-bf8b-6c48bf4d0437" cloudAndVisibilityOK="false">
+            <iwxxm:airTemperature uom="Cel">3.0</iwxxm:airTemperature>
+            <iwxxm:dewpointTemperature uom="Cel">3.0</iwxxm:dewpointTemperature>
+            <iwxxm:qnh uom="hPa">984</iwxxm:qnh>
+            <iwxxm:surfaceWind>
+                <iwxxm:AerodromeSurfaceWind variableWindDirection="false">
+                    <iwxxm:meanWindDirection uom="deg">170</iwxxm:meanWindDirection>
+                    <iwxxm:meanWindSpeed uom="[kn_i]">3.0</iwxxm:meanWindSpeed>
+                </iwxxm:AerodromeSurfaceWind>
+            </iwxxm:surfaceWind>
+            <iwxxm:visibility>
+                <iwxxm:AerodromeHorizontalVisibility>
+                    <iwxxm:prevailingVisibility uom="m">1800</iwxxm:prevailingVisibility>
+                </iwxxm:AerodromeHorizontalVisibility>
+            </iwxxm:visibility>
+            <iwxxm:presentWeather xlink:href="http://codes.wmo.int/306/4678/BR" xlink:title="Mist"/>
+            <iwxxm:cloud>
+                <iwxxm:AerodromeCloud>
+                    <iwxxm:layer>
+                        <iwxxm:CloudLayer>
+                            <iwxxm:amount xlink:href="http://codes.wmo.int/49-2/CloudAmountReportedAtAerodrome/OVC" xlink:title="Overcast"/>
+                            <iwxxm:base uom="[ft_i]">200</iwxxm:base>
+                        </iwxxm:CloudLayer>
+                    </iwxxm:layer>
+                </iwxxm:AerodromeCloud>
+            </iwxxm:cloud>
+        </iwxxm:MeteorologicalAerodromeObservation>
+    </iwxxm:observation>
+    <iwxxm:trendForecast>
+        <iwxxm:MeteorologicalAerodromeTrendForecast gml:id="uuid.4a1793ba-67e7-4d6a-8efa-e7cde728f27b" changeIndicator="TEMPORARY_FLUCTUATIONS" cloudAndVisibilityOK="false">
+            <iwxxm:phenomenonTime nilReason="http://codes.wmo.int/common/nil/missing"/>
+            <iwxxm:prevailingVisibility uom="m">1400</iwxxm:prevailingVisibility>
+            <iwxxm:weather xlink:href="http://codes.wmo.int/306/4678/BR" xlink:title="Mist"/>
+        </iwxxm:MeteorologicalAerodromeTrendForecast>
+    </iwxxm:trendForecast>
+</iwxxm:METAR>
+

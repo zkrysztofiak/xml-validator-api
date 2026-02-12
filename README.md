@@ -14,7 +14,6 @@ FastAPI aplikacja do walidacji plików XML względem wielu schematów XSD.
 
 ```bash
 # Zainstaluj zależności
-pip install -r requirements.txt
 
 # 1. Stwórz .venv w katalogu projektu
 python -m venv .venv
