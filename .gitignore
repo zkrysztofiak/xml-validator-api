@@ -54,3 +54,6 @@ htmlcov/
 # uploads/
 
 .venv/
+
+# Cached external XSD schemas
+xsd_schemas/.cache/

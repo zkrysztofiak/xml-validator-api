@@ -10,6 +10,10 @@ from typing import List, Optional
 import lxml.etree as ET
 from pathlib import Path
 import logging
+import re
+import ssl
+import urllib.request
+from urllib.parse import urljoin
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -40,16 +44,104 @@ class ValidationReport(BaseModel):
     schemas_checked: List[str]
 
 
+class SchemaResolver(ET.Resolver):
+    """
+    Custom lxml resolver that fetches external schema URLs over the network
+    and caches them locally on disk to avoid repeated downloads.
+
+    Downloaded XSD files have their relative schemaLocation attributes
+    rewritten to absolute URLs so that lxml's XMLSchema compiler can
+    resolve transitive dependencies without a custom resolver context.
+    """
+
+    def __init__(self, cache_dir: str = "./xsd_schemas/.cache", timeout: int = 30):
+        super().__init__()
+        self.cache_dir = Path(cache_dir)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.timeout = timeout
+        self._failed: set = set()
+        # Allow connections to servers with misconfigured / self-signed certs
+        self._ssl_ctx = ssl.create_default_context()
+        self._ssl_ctx.check_hostname = False
+        self._ssl_ctx.verify_mode = ssl.CERT_NONE
+
+    # -- internal helpers -----------------------------------------------------
+
+    def _url_to_cache_path(self, url: str) -> Path:
+        """Map a URL to a deterministic local cache path preserving directory structure."""
+        stripped = url.split("://", 1)[-1]
+        return self.cache_dir / stripped
+
+    @staticmethod
+    def _absolutize_schema_locations(content: bytes, base_url: str) -> bytes:
+        """Rewrite relative schemaLocation values to absolute URLs."""
+        text = content.decode("utf-8")
+        base_dir = base_url.rsplit("/", 1)[0] + "/"
+
+        def _replace(match: re.Match) -> str:
+            prefix = match.group(1)
+            loc = match.group(2)
+            if not loc.startswith(("http://", "https://")):
+                return f'{prefix}"{urljoin(base_dir, loc)}"'
+            return match.group(0)
+
+        text = re.sub(r'(schemaLocation\s*=\s*)"([^"]+)"', _replace, text)
+        return text.encode("utf-8")
+
+    def _fetch_and_cache(self, url: str) -> Optional[bytes]:
+        """Download *url*, absolutize relative refs, cache on disk."""
+        if url in self._failed:
+            return None
+
+        cache_path = self._url_to_cache_path(url)
+        if cache_path.exists():
+            logger.debug(f"Schema cache hit: {url}")
+            return cache_path.read_bytes()
+
+        logger.info(f"Downloading external schema: {url}")
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "xml-validator-api/1.0"}
+            )
+            with urllib.request.urlopen(
+                req, timeout=self.timeout, context=self._ssl_ctx
+            ) as resp:
+                data = resp.read()
+            data = self._absolutize_schema_locations(data, url)
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_bytes(data)
+            logger.info(f"Cached external schema: {url}")
+            return data
+        except Exception as e:
+            logger.warning(f"Failed to download external schema {url}: {e}")
+            self._failed.add(url)
+            return None
+
+    # -- lxml Resolver interface ----------------------------------------------
+
+    def resolve(self, system_url, public_id, context):
+        """Intercept HTTP(S) schema URLs, fetch & cache them."""
+        if system_url and system_url.startswith(("http://", "https://")):
+            data = self._fetch_and_cache(system_url)
+            if data is not None:
+                return self.resolve_string(data, system_url)
+        return None
+
+
 class XMLValidator:
     """Handles XML validation against multiple XSD schemas"""
     
     def __init__(self, xsd_directory: str = "./xsd_schemas"):
         self.xsd_directory = Path(xsd_directory)
+        self.resolver = SchemaResolver(
+            cache_dir=str(self.xsd_directory / ".cache")
+        )
         self.schemas = self._load_schemas()
         
     def _load_schemas(self) -> dict:
         """Load all XSD schemas from directory"""
         schemas = {}
+        self.failed_schemas = {}
         
         if not self.xsd_directory.exists():
             logger.warning(f"XSD directory {self.xsd_directory} does not exist. Creating it.")
@@ -58,12 +150,16 @@ class XMLValidator:
         
         for xsd_file in self.xsd_directory.glob("*.xsd"):
             try:
-                schema_doc = ET.parse(str(xsd_file))
+                parser = ET.XMLParser(no_network=False)
+                parser.resolvers.add(self.resolver)
+                schema_doc = ET.parse(str(xsd_file), parser)
                 schema = ET.XMLSchema(schema_doc)
                 schemas[xsd_file.name] = schema
                 logger.info(f"Loaded schema: {xsd_file.name}")
             except Exception as e:
-                logger.error(f"Failed to load schema {xsd_file.name}: {e}")
+                error_msg = str(e)
+                logger.error(f"Failed to load schema {xsd_file.name}: {error_msg}")
+                self.failed_schemas[xsd_file.name] = error_msg
         
         return schemas
     
@@ -168,6 +264,7 @@ async def list_schemas():
     return {
         "total_schemas": len(validator.schemas),
         "schemas": list(validator.schemas.keys()),
+        "failed_schemas": validator.failed_schemas if hasattr(validator, 'failed_schemas') else {},
         "xsd_directory": str(validator.xsd_directory)
     }
 
